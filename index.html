@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safi Save SACCO - Your Trusted Financial Partner</title>
+    <meta name="description" content="Join Safi Save SACCO for secure savings, affordable loans, and comprehensive insurance coverage. Your trusted partner in financial growth.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'hsl(217, 91%, 25%)',
+                        'primary-foreground': 'hsl(0, 0%, 98%)',
+                        secondary: 'hsl(160, 50%, 45%)',
+                        'secondary-foreground': 'hsl(0, 0%, 98%)',
+                        accent: 'hsl(45, 93%, 47%)',
+                        'accent-foreground': 'hsl(220, 15%, 20%)',
+                        muted: 'hsl(220, 14%, 96%)',
+                        'muted-foreground': 'hsl(220, 8%, 46%)',
+                        border: 'hsl(220, 13%, 91%)',
+                        background: 'hsl(0, 0%, 100%)',
+                        foreground: 'hsl(220, 15%, 20%)',
+                        card: 'hsl(0, 0%, 100%)',
+                        'card-foreground': 'hsl(220, 15%, 20%)'
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, hsl(217, 91%, 25%), hsl(160, 50%, 45%))',
+                        'gradient-hero': 'linear-gradient(135deg, hsl(217, 91%, 25%) 0%, hsl(217, 91%, 20%) 50%, hsl(160, 50%, 45%) 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, hsl(217, 91%, 25%) 0%, hsl(217, 91%, 20%) 50%, hsl(160, 50%, 45%) 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -4px hsl(217, 91%, 25%, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">SS</span>
+                </div>
+                <span class="text-xl font-bold text-primary">Safi Save</span>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <!-- Language Switcher -->
+                <select id="languageSelect" class="px-3 py-1 border border-border rounded-md bg-white text-sm">
+                    <option value="en">English</option>
+                    <option value="sw">Kiswahili</option>
+                </select>
+                
+                <button id="loginBtn" class="px-4 py-2 text-primary hover:bg-muted rounded-md transition-colors" data-translate="login">
+                    Login
+                </button>
+                <button id="signupBtn" class="px-4 py-2 bg-gradient-primary text-white rounded-md hover:opacity-90 transition-opacity" data-translate="signup">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in" data-translate="welcome">
+                Welcome to Safi Save SACCO
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90 fade-in" data-translate="tagline">
+                Your trusted partner in financial growth and savings
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                <button id="heroLoginBtn" class="px-8 py-3 bg-white text-primary rounded-lg font-semibold hover:bg-opacity-90 transition-all" data-translate="login">
+                    Login
+                </button>
+                <button id="heroSignupBtn" class="px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-primary transition-all" data-translate="getStarted">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 bg-muted">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-primary" data-translate="services">
+                Our Services
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Savings Account -->
+                <div class="bg-white p-8 rounded-xl card-shadow hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-gradient-primary rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-primary" data-translate="savings">
+                        Savings Account
+                    </h3>
+                    <p class="text-muted-foreground mb-6" data-translate="savingsDesc">
+                        Secure your future with our competitive savings accounts and attractive interest rates
+                    </p>
+                    <button class="text-primary font-semibold hover:underline" data-translate="learnMore">
+                        Learn More
+                    </button>
+                </div>
+
+                <!-- Loans -->
+                <div class="bg-white p-8 rounded-xl card-shadow hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-gradient-primary rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-primary" data-translate="loans">
+                        Affordable Loans
+                    </h3>
+                    <p class="text-muted-foreground mb-6" data-translate="loansDesc">
+                        Access quick and affordable loans for your personal and business needs
+                    </p>
+                    <button class="text-primary font-semibold hover:underline" data-translate="learnMore">
+                        Learn More
+                    </button>
+                </div>
+
+                <!-- Insurance -->
+                <div class="bg-white p-8 rounded-xl card-shadow hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-gradient-primary rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4 text-primary" data-translate="insurance">
+                        Insurance Coverage
+                    </h3>
+                    <p class="text-muted-foreground mb-6" data-translate="insuranceDesc">
+                        Protect yourself and your family with comprehensive insurance solutions
+                    </p>
+                    <button class="text-primary font-semibold hover:underline" data-translate="learnMore">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-primary" data-translate="aboutUs">
+                About Safi Save
+            </h2>
+            <p class="text-lg text-muted-foreground max-w-3xl mx-auto mb-8" data-translate="aboutDesc">
+                Safi Save SACCO is committed to providing reliable financial services to our community, helping you achieve your financial goals through savings, credit, and investment opportunities.
+            </p>
+            <div class="bg-gradient-primary text-white p-8 rounded-xl max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4" data-translate="joinToday">
+                    Join Safi Save Today
+                </h3>
+                <p class="mb-6" data-translate="joinDesc">
+                    Become a member of our growing community and start your journey towards financial freedom
+                </p>
+                <button id="joinBtn" class="px-8 py-3 bg-white text-primary rounded-lg font-semibold hover:bg-opacity-90 transition-all" data-translate="getStarted">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="bg-white p-8 rounded-xl max-w-md w-full mx-4 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-primary" data-translate="login">Login</h2>
+                <button id="closeLogin" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2" data-translate="email">Email</label>
+                    <input type="email" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2" data-translate="password">Password</label>
+                    <input type="password" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <button type="submit" class="w-full bg-gradient-primary text-white py-2 rounded-md hover:opacity-90 transition-opacity" data-translate="login">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal">
+        <div class="bg-white p-8 rounded-xl max-w-md w-full mx-4 fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-primary" data-translate="signup">Sign Up</h2>
+                <button id="closeSignup" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="signupForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2" data-translate="email">Email</label>
+                    <input type="email" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2" data-translate="password">Password</label>
+                    <input type="password" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <button type="submit" class="w-full bg-gradient-primary text-white py-2 rounded-md hover:opacity-90 transition-opacity" data-translate="signup">
+                    Sign Up
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            en: {
+                welcome: "Welcome to Safi Save SACCO",
+                tagline: "Your trusted partner in financial growth and savings",
+                login: "Login",
+                signup: "Sign Up",
+                email: "Email",
+                password: "Password",
+                services: "Our Services",
+                savings: "Savings Account",
+                loans: "Affordable Loans",
+                insurance: "Insurance Coverage",
+                savingsDesc: "Secure your future with our competitive savings accounts and attractive interest rates",
+                loansDesc: "Access quick and affordable loans for your personal and business needs",
+                insuranceDesc: "Protect yourself and your family with comprehensive insurance solutions",
+                getStarted: "Get Started",
+                learnMore: "Learn More",
+                aboutUs: "About Safi Save",
+                aboutDesc: "Safi Save SACCO is committed to providing reliable financial services to our community, helping you achieve your financial goals through savings, credit, and investment opportunities.",
+                joinToday: "Join Safi Save Today",
+                joinDesc: "Become a member of our growing community and start your journey towards financial freedom"
+            },
+            sw: {
+                welcome: "Karibu Safi Save SACCO",
+                tagline: "Mshirika wako wa kuaminika katika ukuaji wa kifedha na akiba",
+                login: "Ingia",
+                signup: "Jisajili",
+                email: "Barua Pepe",
+                password: "Nywila",
+                services: "Huduma Zetu",
+                savings: "Akaunti ya Akiba",
+                loans: "Mikopo ya Bei Nafuu",
+                insurance: "Bima",
+                savingsDesc: "Hakikisha maisha yako ya baadaye kwa akaunti zetu za akiba na riba ya kushawishi",
+                loansDesc: "Pata mikopo ya haraka na bei nafuu kwa mahitaji yako ya kibinafsi na kibiashara",
+                insuranceDesc: "Jilinde wewe na familia yako kwa suluhisho kamili za bima",
+                getStarted: "Anza",
+                learnMore: "Jifunze Zaidi",
+                aboutUs: "Kuhusu Safi Save",
+                aboutDesc: "Safi Save SACCO imejitolea kutoa huduma za kifedha za kutegemewa kwa jamii yetu, kukusaidia kufikia malengo yako ya kifedha kupitia akiba, mikopo na fursa za uwekezaji.",
+                joinToday: "Jiunge na Safi Save Leo",
+                joinDesc: "Kuwa mwanachama wa jamii yetu inayokua na uanze safari yako kuelekea uhuru wa kifedha"
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        // Language switching
+        function updateLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language switcher
+            document.getElementById('languageSelect').addEventListener('change', function() {
+                updateLanguage(this.value);
+            });
+
+            // Login buttons
+            document.getElementById('loginBtn').addEventListener('click', () => showModal('loginModal'));
+            document.getElementById('heroLoginBtn').addEventListener('click', () => showModal('loginModal'));
+            document.getElementById('closeLogin').addEventListener('click', () => hideModal('loginModal'));
+
+            // Signup buttons
+            document.getElementById('signupBtn').addEventListener('click', () => showModal('signupModal'));
+            document.getElementById('heroSignupBtn').addEventListener('click', () => showModal('signupModal'));
+            document.getElementById('joinBtn').addEventListener('click', () => showModal('signupModal'));
+            document.getElementById('closeSignup').addEventListener('click', () => hideModal('signupModal'));
+
+            // Close modals when clicking outside
+            document.getElementById('loginModal').addEventListener('click', function(e) {
+                if (e.target === this) hideModal('loginModal');
+            });
+
+            document.getElementById('signupModal').addEventListener('click', function(e) {
+                if (e.target === this) hideModal('signupModal');
+            });
+
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Login functionality would be implemented here');
+                hideModal('loginModal');
+            });
+
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Sign up functionality would be implemented here');
+                hideModal('signupModal');
+            });
+        });
+    </script>
+</body>
+</html>
